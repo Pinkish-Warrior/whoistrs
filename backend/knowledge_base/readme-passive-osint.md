@@ -2,7 +2,7 @@
 
 ## What It Is
 
-Passive is a command-line OSINT (open source intelligence) tool that Tania built in Python as a cybersecurity project, working from a set brief and an audit it had to pass. Information gathering is the first and often the longest step of a penetration test, and the project's goal was to get comfortable with open-source investigative methods by building a passive reconnaissance tool.
+Passive is a command-line OSINT (open source intelligence) tool that Tania built in Python for the 01Founders cybersecurity track, working from a set brief and an audit it had to pass. Information gathering is the first and often the longest step of a penetration test, and the project's goal was to get comfortable with open-source investigative methods by building a passive reconnaissance tool.
 
 Passive recognises four kinds of input and looks each one up using public sources only. Its code is public at github.com/Pinkish-Warrior/Passive. Tania built it on her own.
 
