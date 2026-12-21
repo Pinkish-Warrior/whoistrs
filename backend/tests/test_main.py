@@ -79,3 +79,49 @@ def test_out_of_scope_question_end_to_end(use_collection, fake_claude):
         "answer": "That detail isn't in my current knowledge base — Tania can answer directly.",
         "sources": [],
     }
+
+
+class TestProxySecret:
+    """/query must only accept calls that came through the Cloudflare Worker."""
+
+    SECRET = "s3cret-shared-with-the-worker"
+
+    @pytest.fixture(autouse=True)
+    def _secret_and_query(self, monkeypatch):
+        monkeypatch.setenv("PROXY_SECRET", self.SECRET)
+        self.calls = []
+
+        def fake_query(question):
+            self.calls.append(question)
+            return RAGResponse(answer="ok", sources=[])
+
+        monkeypatch.setattr(main, "query", fake_query)
+
+    def test_direct_request_without_the_secret_is_refused(self):
+        res = client.post("/query", json={"question": "What has Tania built?"})
+
+        assert res.status_code == 403
+        assert self.calls == []
+
+    def test_request_with_the_wrong_secret_is_refused(self):
+        res = client.post(
+            "/query",
+            json={"question": "What has Tania built?"},
+            headers={"X-Proxy-Secret": "guess"},
+        )
+
+        assert res.status_code == 403
+        assert self.calls == []
+
+    def test_request_from_the_worker_is_answered(self):
+        res = client.post(
+            "/query",
+            json={"question": "What has Tania built?"},
+            headers={"X-Proxy-Secret": self.SECRET},
+        )
+
+        assert res.status_code == 200
+        assert self.calls == ["What has Tania built?"]
+
+    def test_health_stays_open_for_the_keep_warm_ping(self):
+        assert client.get("/health").status_code == 200

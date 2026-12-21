@@ -1,5 +1,5 @@
 // Cloudflare Worker — rate-limited proxy between frontend and FastAPI backend.
-// Secrets (BACKEND_URL) are set via `wrangler secret put` — never committed.
+// Secrets (BACKEND_URL, PROXY_SECRET) are set via `wrangler secret put` — never committed.
 // KV namespace WHOISTRS_KV must be bound in wrangler.toml before deploying.
 
 const RATE_LIMIT_REQUESTS = 15;
@@ -114,9 +114,13 @@ async function handleQuery(request, env) {
 
   let backendRes;
   try {
+    const headers = { "Content-Type": "application/json" };
+    if (env.PROXY_SECRET) {
+      headers["X-Proxy-Secret"] = env.PROXY_SECRET;
+    }
     backendRes = await fetch(`${env.BACKEND_URL}/query`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ question }),
     });
   } catch {

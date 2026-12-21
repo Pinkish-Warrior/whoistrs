@@ -1,14 +1,37 @@
+import hmac
 import os
 import sys
 import traceback
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
 
 from rag import RAGResponse, query
 
 app = FastAPI(title="whoistrs")
+
+if not os.getenv("PROXY_SECRET"):
+    print(
+        "WARNING: PROXY_SECRET is not set, so /query accepts requests that bypass the "
+        "Worker's email gate and rate limit.",
+        file=sys.stderr,
+        flush=True,
+    )
+
+
+def require_proxy_secret(x_proxy_secret: str = Header(default="")) -> None:
+    """Only accept /query calls that came through the Cloudflare Worker.
+
+    The Worker holds the email gate and rate limit, so a request that reaches the
+    backend directly would skip both and spend Claude API credit. When PROXY_SECRET
+    is set, the Worker must send it in X-Proxy-Secret. When it isn't set, the check
+    is off, so the backend and Worker can be deployed in either order.
+    """
+    expected = os.getenv("PROXY_SECRET", "")
+    if expected and not hmac.compare_digest(x_proxy_secret.encode(), expected.encode()):
+        raise HTTPException(status_code=403, detail="Forbidden.")
+
 
 ALLOWED_ORIGINS = [
     origin.strip()
@@ -48,7 +71,7 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-@app.post("/query", response_model=QueryResponse)
+@app.post("/query", response_model=QueryResponse, dependencies=[Depends(require_proxy_secret)])
 def handle_query(body: QueryRequest) -> QueryResponse:
     try:
         result: RAGResponse = query(body.question)

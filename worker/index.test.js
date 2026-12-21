@@ -168,6 +168,16 @@ describe("POST /query (session required)", () => {
     expect(backend).not.toHaveBeenCalled();
   });
 
+  it("sends the shared proxy secret to the backend when one is configured", async () => {
+    env.PROXY_SECRET = "s3cret-shared-with-the-backend";
+    const token = await signIn(env);
+
+    await worker.fetch(ask(token), env);
+
+    const [, init] = backend.mock.calls[0];
+    expect(init.headers["X-Proxy-Secret"]).toBe("s3cret-shared-with-the-backend");
+  });
+
   it("returns 502 when the backend is unreachable", async () => {
     const token = await signIn(env);
     backend.mockRejectedValueOnce(new TypeError("fetch failed"));
