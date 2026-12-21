@@ -38,7 +38,11 @@ The Chaikin Algorithm is a Rust implementation of a mathematical curve-smoothing
 
 The Web Forum is a Go application with image uploads and 20MB server-side validation, deployed with Docker. The GraphQL Dashboard is a profile page with JWT authentication that pulls data via GraphQL and renders statistics as custom SVG charts. Groupie Tracker is a Go website that fetches and displays artist and concert data from multiple APIs using custom client-server event handling.
 
-All projects are available on GitHub at github.com/Pinkish-Warrior.
+Passive is her Python OSINT command-line tool, built for the 01Founders cybersecurity track: from a full name, IP address, username or phone number it gathers public information, such as directory records in France and the UK, IP geolocation and ISP, and whether the username exists on seven social platforms, using plain HTTP where possible and headless Playwright where a site needs JavaScript. It states clearly that it is for authorised, educational use.
+
+Maze Runner FPS is a multiplayer first-person maze shooter in Rust, played over UDP, built as a two-person team project led by Ibraheem Youssef, who owned the Tokio game server. Tania worked mainly on the client front end: the first-person renderer, input, the HUD with mini-map and FPS counter, and the client networking; she also wrote the project's security audit.
+
+Her public projects are on GitHub at github.com/Pinkish-Warrior.
 
 ## Independent Projects
 
@@ -46,13 +50,11 @@ Independently of her coursework, Tania has designed and shipped a set of project
 
 GitHandshake is a full-stack TypeScript onboarding platform built as a Turborepo monorepo with a Next.js 14 frontend and NestJS backend, backed by Neon PostgreSQL and built to deploy on Render, with cold-start handling and retry logic. Its 25 automated tests run in GitHub Actions on every pull request.
 
-Passive is her Python OSINT command-line tool: from a full name, IP address, username or phone number it gathers public information, such as directory records in France and the UK, IP geolocation and ISP, and whether the username exists on seven social platforms, using plain HTTP where possible and headless Playwright where a site needs JavaScript. It states clearly that it is for authorised, educational use.
-
-Lychee App is a full-stack project demonstrating end-to-end delivery. Her Rust game server uses Tokio for async concurrency and handles real-time multiplayer state under load.
+Lychee App is a full-stack project demonstrating end-to-end delivery.
 
 Lore-IT is a RAG-powered IT support companion for new 1st-line engineers handling Windows and Microsoft 365 tickets, built during Generation UK's IT Support programme. It returns grounded troubleshooting steps with sources, writes copy-paste escalation notes, rewrites technical explanations for end users, and serves 25 scenario walkthroughs; it runs on FastAPI, ChromaDB and the Claude API, with a Next.js frontend, and is live at lore-it.netlify.app.
 
-All independent projects are available on GitHub at github.com/Pinkish-Warrior.
+Her public projects are on GitHub at github.com/Pinkish-Warrior.
 
 ## Operational Background
 
