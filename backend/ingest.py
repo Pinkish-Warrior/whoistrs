@@ -1,5 +1,3 @@
-import os
-import re
 from pathlib import Path
 
 import chromadb
@@ -110,8 +108,7 @@ def build_collection(chunks: list[dict]) -> None:
     ids = [f"chunk_{i}" for i in range(len(chunks))]
     documents = [c["text"] for c in chunks]
     metadatas = [
-        {"source": c["source"], "section": c["section"], "doc_type": c["doc_type"]}
-        for c in chunks
+        {"source": c["source"], "section": c["section"], "doc_type": c["doc_type"]} for c in chunks
     ]
 
     collection.add(ids=ids, documents=documents, metadatas=metadatas)
