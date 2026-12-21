@@ -48,6 +48,8 @@ Her public projects are on GitHub at github.com/Pinkish-Warrior.
 
 Independently of her coursework, Tania has designed and shipped a set of projects that each reflect a deliberate architectural decision and full ownership from idea to production.
 
+ForgeStack is her DevSecOps playground: the same Flask app built vulnerable and secure, shipped through an insecure pipeline and a secure GitHub Actions pipeline that runs Semgrep, CodeQL, Gitleaks and Trivy in parallel, signs the image with Cosign and verifies the signature before deploy. A real SQL injection exploit leaks data from the vulnerable app and not the secure one, and the gate blocked a pull request (#5) that reintroduced the injection.
+
 GitHandshake is a full-stack TypeScript onboarding platform built as a Turborepo monorepo with a Next.js 14 frontend and NestJS backend, backed by Neon PostgreSQL and built to deploy on Render, with cold-start handling and retry logic. Its 25 automated tests run in GitHub Actions on every pull request.
 
 Lychee App is a full-stack project demonstrating end-to-end delivery.
