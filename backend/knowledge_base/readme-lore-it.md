@@ -2,7 +2,7 @@
 
 ## What It Is
 
-Tania built Lore-IT, a RAG-powered IT support companion for early-career engineers, during Generation UK's IT SDA programme. It helps a brand-new 1st-line support engineer handle a Windows or Microsoft 365 ticket while they are working it, and understand what they did afterwards. Its tagline is "A cache empties. Lore accumulates."
+Tania built Lore-IT, a RAG-powered IT support companion for early-career engineers, during Generation UK's IT Support programme, a 10-week full-time bootcamp developed with Microsoft that trains people for IT Support Analyst roles. It helps a brand-new 1st-line support engineer handle a Windows or Microsoft 365 ticket while they are working it, and understand what they did afterwards. Its tagline is "A cache empties. Lore accumulates."
 
 It is aimed at two people: support engineers in their first six months, and bootcamp students or career switchers learning the most common real scenarios before they meet them live. It is deliberately not aimed at 2nd or 3rd-line engineers or enterprise IT teams.
 
@@ -36,7 +36,7 @@ Cost control: because there is no login, the Claude-backed endpoints are rate-li
 
 ## Generation UK
 
-Tania prepared a 30-minute talk about Lore-IT for her Generation UK cohort (ITS-LON21, 2026), framed as one support ticket worked from start to finish.
+Tania prepared a 30-minute talk about Lore-IT for her Generation UK IT Support cohort (ITS-LON21, 2026), framed as one support ticket worked from start to finish.
 
 ## Summary
 
