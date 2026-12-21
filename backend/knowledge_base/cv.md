@@ -48,7 +48,7 @@ GitHandshake is a full-stack TypeScript onboarding platform built as a Turborepo
 
 Her passive OSINT CLI aggregates publicly available domain intelligence (DNS, WHOIS, certificate transparency logs) in Python without triggering server-side access logs on the target, built with a conscious awareness of responsible use.
 
-Interview Coach is a Cloudflare Worker that proxies Claude API calls so the API key never reaches the browser, with rate limiting baked in. MediaSense Anagram is a word-game web app. Lychee App is a full-stack project demonstrating end-to-end delivery. Her Rust game server uses Tokio for async concurrency and handles real-time multiplayer state under load.
+Interview Coach is a Cloudflare Worker that proxies Claude API calls so the API key never reaches the browser, with rate limiting baked in. Lychee App is a full-stack project demonstrating end-to-end delivery. Her Rust game server uses Tokio for async concurrency and handles real-time multiplayer state under load.
 
 All independent projects are available on GitHub at github.com/Pinkish-Warrior.
 
