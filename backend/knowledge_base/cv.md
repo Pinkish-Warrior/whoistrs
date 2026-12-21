@@ -50,6 +50,8 @@ Her passive OSINT CLI aggregates publicly available domain intelligence (DNS, WH
 
 Interview Coach is a Cloudflare Worker that proxies Claude API calls so the API key never reaches the browser, with rate limiting baked in. Lychee App is a full-stack project demonstrating end-to-end delivery. Her Rust game server uses Tokio for async concurrency and handles real-time multiplayer state under load.
 
+Lore-IT is a RAG-powered IT support companion for new 1st-line engineers handling Windows and Microsoft 365 tickets, built during Generation UK's IT SDA programme. It returns grounded troubleshooting steps with sources, writes copy-paste escalation notes, rewrites technical explanations for end users, and serves 25 scenario walkthroughs; it runs on FastAPI, ChromaDB and the Claude API, with a Next.js frontend, and is live at lore-it.netlify.app.
+
 All independent projects are available on GitHub at github.com/Pinkish-Warrior.
 
 ## Operational Background
@@ -62,7 +64,7 @@ Every event was a deadline-driven project requiring requirements gathering, rapi
 
 ## Education and Certifications
 
-Tania is advancing through the 01Founders Software Development Programme (2023 – present), a project-based peer-learning programme where she is building systems-level applications and deepening her Rust skills. She completed the Founders and Coders full-stack JavaScript and TypeScript bootcamp, which focused on collaborative web application development, APIs, testing, and agile delivery. She is 80% through CS50: Introduction to Computer Science from HarvardX.
+Tania is advancing through the 01Founders Software Development Programme (2023 – present), a project-based peer-learning programme where she is building systems-level applications and deepening her Rust skills. She completed Generation UK's IT SDA programme (2026), where she built Lore-IT, an IT support companion for 1st-line engineers. She completed the Founders and Coders full-stack JavaScript and TypeScript bootcamp, which focused on collaborative web application development, APIs, testing, and agile delivery. She is 80% through CS50: Introduction to Computer Science from HarvardX.
 
 Her formal education includes a BSBA in Business Management from Universidade Salvador, awarded at 2:1 (Upper Second-Class Honours equivalent, UK). Her certifications include Prince2 Foundation from the University of Westminster, a Level 2 Certificate in the Principles of Cyber Security from NCFE, and a Cisco Network Academy badge in Introduction to Cybersecurity. She speaks English fluently, Portuguese as her native language, and Spanish conversationally.
 
