@@ -50,6 +50,7 @@ def _retrieve(question: str, collection: chromadb.Collection) -> list[dict]:
         results["documents"][0],
         results["metadatas"][0],
         results["distances"][0],
+        strict=True,
     ):
         # Chroma returns L2 distance; convert to cosine similarity approximation.
         # For normalised embeddings: similarity ≈ 1 - (distance / 2)
@@ -64,9 +65,7 @@ def _build_prompt(question: str, chunks: list[dict]) -> str:
     if not chunks:
         return f"Question: {question}\n\nNo relevant excerpts found."
 
-    excerpt_block = "\n\n".join(
-        f"[source: {c['source']}]\n{c['text']}" for c in chunks
-    )
+    excerpt_block = "\n\n".join(f"[source: {c['source']}]\n{c['text']}" for c in chunks)
     return f"Document excerpts:\n\n{excerpt_block}\n\nQuestion: {question}"
 
 
