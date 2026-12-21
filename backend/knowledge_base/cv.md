@@ -44,11 +44,11 @@ All projects are available on GitHub at github.com/Pinkish-Warrior.
 
 Independently of her coursework, Tania has designed and shipped a set of projects that each reflect a deliberate architectural decision and full ownership from idea to production.
 
-GitHandshake is a full-stack TypeScript onboarding platform built as a Turborepo monorepo with a Next.js 14 frontend and NestJS backend, backed by Neon PostgreSQL and deployed on Render — with cold-start handling and retry logic for production reliability.
+GitHandshake is a full-stack TypeScript onboarding platform built as a Turborepo monorepo with a Next.js 14 frontend and NestJS backend, backed by Neon PostgreSQL and built to deploy on Render, with cold-start handling and retry logic. Its 25 automated tests run in GitHub Actions on every pull request.
 
-Her passive OSINT CLI aggregates publicly available domain intelligence (DNS, WHOIS, certificate transparency logs) in Python without triggering server-side access logs on the target, built with a conscious awareness of responsible use.
+Passive is her Python OSINT command-line tool: from a full name, IP address, username or phone number it gathers public information, such as directory records in France and the UK, IP geolocation and ISP, and whether the username exists on seven social platforms, using plain HTTP where possible and headless Playwright where a site needs JavaScript. It states clearly that it is for authorised, educational use.
 
-Interview Coach is a Cloudflare Worker that proxies Claude API calls so the API key never reaches the browser, with rate limiting baked in. Lychee App is a full-stack project demonstrating end-to-end delivery. Her Rust game server uses Tokio for async concurrency and handles real-time multiplayer state under load.
+Lychee App is a full-stack project demonstrating end-to-end delivery. Her Rust game server uses Tokio for async concurrency and handles real-time multiplayer state under load.
 
 Lore-IT is a RAG-powered IT support companion for new 1st-line engineers handling Windows and Microsoft 365 tickets, built during Generation UK's IT Support programme. It returns grounded troubleshooting steps with sources, writes copy-paste escalation notes, rewrites technical explanations for end users, and serves 25 scenario walkthroughs; it runs on FastAPI, ChromaDB and the Claude API, with a Next.js frontend, and is live at lore-it.netlify.app.
 
