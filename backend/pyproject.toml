@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["chroma_db"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
