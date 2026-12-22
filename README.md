@@ -1,5 +1,7 @@
 # whoistrs
 
+[![CI](https://github.com/Pinkish-Warrior/whoistrs/actions/workflows/ci.yml/badge.svg?branch=Main)](https://github.com/Pinkish-Warrior/whoistrs/actions/workflows/ci.yml)
+
 A public-facing, recruiter-friendly conversational CV — powered by RAG.
 
 Recruiters ask questions. The system retrieves relevant chunks from Tania's documents, builds a prompt, and returns grounded, cited answers via Claude. If the answer isn't in the documents, it says so.
@@ -34,6 +36,16 @@ npm install
 cp .env.example .env  # fill in VITE_WORKER_URL
 npm run dev
 ```
+
+## Why the vector store is committed
+
+`backend/chroma_db/` is checked in on purpose. Railway only runs `uvicorn`
+(see `backend/Procfile`), so the backend starts with the embeddings already built.
+Building them at deploy time would download the embedding model and re-embed
+every document on each boot, for a knowledge base that is small and rarely changes.
+
+The trade-off: after editing `backend/knowledge_base/`, run `python ingest.py`
+and commit the updated `chroma_db/` in the same PR.
 
 ## Build order
 
